@@ -14,7 +14,12 @@ const Model3DScreen = () => {
     <View style={styles.container}>
       <View style={styles.modelContainer} {...events}>
         {loading && <Loader />}
-        <Canvas events={null as any}>
+        <Canvas 
+          events={null as any}
+          gl={{ alpha: false }}
+          style={{ backgroundColor: '#1a1a1a' }}
+        >
+          <color attach="background" args={['#1a1a1a']} />
           <OrbitControls enablePan={false} />
           <directionalLight position={[1, 0, 0]} args={["white", 5]} />
           <directionalLight position={[-1, 0, 0]} args={["white", 5]} />
@@ -29,11 +34,10 @@ const Model3DScreen = () => {
       </View>
       <View style={styles.bottomContainer}>
         <View style={styles.textContainer}>
-          <Text style={styles.textTitle}>3D Chess Board</Text>
-          <Text style={styles.textPrice}>Interactive View</Text>
+          <Text style={styles.textTitle}>3D Chess Pro</Text>
+          <Text style={styles.textPrice}>New Chess companion</Text>
           <Text style={styles.text}>
-            Rotate and zoom the 3D chess board using touch gestures. 
-            Pinch to zoom and drag to rotate the view.
+            Rotate and zoom the 3D chess board using touch gestures.
           </Text>
         </View>
       </View>
@@ -46,10 +50,11 @@ export default Model3DScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F6F7FB",
+    backgroundColor: "#1a1a1a", // Match with canvas
   },
   modelContainer: {
     flex: 2,
+    backgroundColor: "#1a1a1a", // Dark background
   },
   bottomContainer: {
     flex: 1,
@@ -57,6 +62,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
+    
   },
   textContainer: {
     margin: 20,
@@ -66,6 +72,7 @@ const styles = StyleSheet.create({
     fontSize: 28,
     color: "#051E47",
     fontWeight: "bold",
+    width: "100%",
   },
   textPrice: {
     fontSize: 28,
