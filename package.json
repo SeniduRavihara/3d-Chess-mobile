@@ -9,7 +9,7 @@
     "web": "expo start --web"
   },
   "dependencies": {
-    "@react-three/drei": "^9.105.6",
+    "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.16.8",
     "expo": "~51.0.0",
     "expo-asset": "~10.0.10",
