@@ -1,0 +1,56 @@
+name: Android APK
+
+on:
+  push:
+    branches: [master]
+    tags: ["v*"]
+    paths: ["kotlin-app/**", "assets/**", ".github/workflows/android-apk.yml"]
+  pull_request:
+    paths: ["kotlin-app/**", "assets/**", ".github/workflows/android-apk.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: kotlin-app
+    env:
+      VERSION_CODE: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - name: Test the chess engine
+        run: ./gradlew :engine:test --stacktrace
+      - name: Build the APK
+        run: |
+          ./gradlew :app:assembleRelease --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk ../3d-chess.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 3d-chess-apk
+          path: 3d-chess.apk
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: 3d-chess-apk
+      - name: Attach the APK to a GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" 3d-chess.apk --repo "$GITHUB_REPOSITORY" --generate-notes
